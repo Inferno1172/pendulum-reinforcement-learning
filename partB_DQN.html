@@ -7757,6 +7757,7 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
+<p>The state, action, reward and transition definitions follow Gym 0.17.3 (<a href="https://github.com/openai/gym/blob/0.17.3/gym/envs/classic_control/pendulum.py">OpenAI, n.d.</a>).</p>
 <p>Because the reward is non-positive and usually negative, a return closer to zero indicates better control.</p>
 </div>
 </div>
@@ -8031,7 +8032,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>After torque discretisation, the Pendulum task can be treated as a finite-action reinforcement-learning problem. Standard DQN provides the conceptual baseline: it estimates the expected discounted return for each available discrete torque action.</p>
+<p>After torque discretisation, the Pendulum task can be treated as a finite-action reinforcement-learning problem. Standard DQN provides the conceptual baseline: it estimates the expected discounted return for each available discrete torque action (<a href="https://doi.org/10.1038/nature14236">Mnih et al., 2015</a>).</p>
 </div>
 </div>
 </div>
@@ -8259,7 +8260,7 @@ y_t^{\mathrm{Double}}=
 \gamma(1-d_t)
 Q_{\mathrm{target}}(s_{t+1},a^*).
 $$</p>
-<p>The dense network architecture can remain unchanged; only the target calculation changes. This separation may reduce overestimation and improve learning stability.</p>
+<p>The dense network architecture can remain unchanged; only the target calculation changes. This separation may reduce overestimation and improve learning stability (<a href="https://doi.org/10.1609/aaai.v30i1.10295">van Hasselt et al., 2016</a>).</p>
 </div>
 </div>
 </div>
@@ -8281,7 +8282,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Dueling DQN separates the network output into a state-value stream $V(s)$ and an action-advantage stream $A(s,a)$. In the diagram, the angular-velocity input is $\omega=\dot{\theta}/8$.</p>
+<p>Dueling DQN separates the network output into a state-value stream $V(s)$ and an action-advantage stream $A(s,a)$ (<a href="https://proceedings.mlr.press/v48/wangf16.html">Wang et al., 2016</a>). In the diagram, the angular-velocity input is $\omega=\dot{\theta}/8$.</p>
 </div>
 </div>
 </div>
@@ -9221,14 +9222,6 @@ _________________________________________________________________
  dense_631 (Dense)           (None, 128)               16512     
                                                                  
  dense_632 (Dense)           (None, 9)                 1161      
-_________________________________________________________________
- Layer (type)                Output Shape              Param #   
-=================================================================
- dense_630 (Dense)           (None, 128)               512       
-                                                                 
- dense_631 (Dense)           (None, 128)               16512     
-                                                                 
- dense_632 (Dense)           (None, 9)                 1161      
                                                                  
 =================================================================
 Total params: 18,185
@@ -9397,33 +9390,6 @@ architectures.</p>
 Output shape: (1, 9)
 Q-values: [[0. 0. 0. 0. 0. 0. 0. 0. 0.]]
 Model: "dueling_q_network"
-__________________________________________________________________________________________________
- Layer (type)                   Output Shape         Param #     Connected to                     
-==================================================================================================
- state_input (InputLayer)       [(None, 3)]          0           []                               
-                                                                                                  
- shared_dense_1 (Dense)         (None, 128)          512         ['state_input[0][0]']            
-                                                                                                  
- shared_dense_2 (Dense)         (None, 128)          16512       ['shared_dense_1[0][0]']         
-                                                                                                  
- advantage_hidden (Dense)       (None, 128)          16512       ['shared_dense_2[0][0]']         
-                                                                                                  
- value_hidden (Dense)           (None, 128)          16512       ['shared_dense_2[0][0]']         
-                                                                                                  
- action_advantages (Dense)      (None, 9)            1161        ['advantage_hidden[0][0]']       
-                                                                                                  
- state_value (Dense)            (None, 1)            129         ['value_hidden[0][0]']           
-                                                                                                  
- centre_advantages (Lambda)     (None, 9)            0           ['action_advantages[0][0]']      
-                                                                                                  
- q_values (Add)                 (None, 9)            0           ['state_value[0][0]',            
-                                                                  'centre_advantages[0][0]']      
-                                                                                                  
-==================================================================================================
-Total params: 51,338
-Trainable params: 51,338
-Non-trainable params: 0
-__________________________________________________________________________________________________
 __________________________________________________________________________________________________
  Layer (type)                   Output Shape         Param #     Connected to                     
 ==================================================================================================
@@ -18378,7 +18344,7 @@ were held in memory during training.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [715]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [718]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">saved_weight_verification_rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -18454,7 +18420,7 @@ were held in memory during training.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [716]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [720]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">saved_weight_verification</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
@@ -18472,7 +18438,7 @@ were held in memory during training.</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[716]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[720]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -19029,6 +18995,22 @@ model selection, gravity-specific training and held-out evaluation.</p>
 experiment, but its margin over Standard DQN is small and performance depends
 strongly on gravity. The conclusion therefore applies to the stated
 experimental scope, not a universal best DQN design.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=referencesca2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="References"><strong>References</strong><a class="anchor-link" href="#References">¶</a></h3><ul>
+<li>Mnih, V., Kavukcuoglu, K., Silver, D., et al. (2015). <em>Human-level control through deep reinforcement learning</em>. <em>Nature, 518</em>, 529–533. <a href="https://doi.org/10.1038/nature14236">https://doi.org/10.1038/nature14236</a></li>
+<li>van Hasselt, H., Guez, A., &amp; Silver, D. (2016). <em>Deep reinforcement learning with Double Q-learning</em>. <em>Proceedings of the AAAI Conference on Artificial Intelligence, 30</em>(1). <a href="https://doi.org/10.1609/aaai.v30i1.10295">https://doi.org/10.1609/aaai.v30i1.10295</a></li>
+<li>Wang, Z., Schaul, T., Hessel, M., Hasselt, H., Lanctot, M., &amp; Freitas, N. (2016). <em>Dueling network architectures for deep reinforcement learning</em>. <em>Proceedings of Machine Learning Research, 48</em>, 1995–2003. <a href="https://proceedings.mlr.press/v48/wangf16.html">https://proceedings.mlr.press/v48/wangf16.html</a></li>
+<li>OpenAI. (n.d.). <em>Pendulum environment source code, Gym v0.17.3</em> [Computer software]. GitHub. <a href="https://github.com/openai/gym/blob/0.17.3/gym/envs/classic_control/pendulum.py">https://github.com/openai/gym/blob/0.17.3/gym/envs/classic_control/pendulum.py</a></li>
+</ul>
 </div>
 </div>
 </div>
