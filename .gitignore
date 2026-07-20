@@ -1,0 +1,7 @@
+# workspace-managed metadata
+.agents/
+.codex/
+
+# local helper files not included in the CA2 submission
+requirements_ST1504_CA2.txt
+RUN_GUIDE_ST1504_CA2.txt
