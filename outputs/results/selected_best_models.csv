@@ -1,0 +1,5 @@
+gravity_label,weights_file,train_seed,model_selection_mean_return
+default,weights/best_dqn_default.h5,11,-166.03898096739678
+free_fall,weights/best_dqn_free_fall.h5,33,-37.576134166903344
+anti_gravity,weights/best_dqn_anti_gravity.h5,11,-45.480898947672536
+supergravity,weights/best_dqn_supergravity.h5,22,-190.03296203830706

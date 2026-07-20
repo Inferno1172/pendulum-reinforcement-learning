@@ -1,0 +1,185 @@
+{
+  "config_fingerprint_sha256": "d126f8ffc1f4342cdb4b8bc968ba22bce60cc55f3f365477bbb37731c5fc5cd3",
+  "experiment_spec": {
+    "base_config": {
+      "algorithm": "double_dqn",
+      "batch_size": 64,
+      "epsilon_decay_steps": 70000,
+      "epsilon_min": 0.05,
+      "epsilon_start": 1.0,
+      "gamma": 0.99,
+      "gradient_clip_norm": 10.0,
+      "hidden_units": [
+        128,
+        128
+      ],
+      "learning_rate": 0.0003,
+      "max_steps": 200,
+      "num_actions": 9,
+      "replay_capacity": 100000,
+      "reward_scale": 0.1,
+      "target_update_steps": 1000,
+      "train_every_steps": 4,
+      "warmup_steps": 2000
+    },
+    "checkpointing": {
+      "first_episode": 100,
+      "interval_episodes": 25
+    },
+    "environment": {
+      "gravities": {
+        "anti_gravity": -10.0,
+        "default": null,
+        "free_fall": 0.0,
+        "supergravity": 15.0
+      },
+      "gym_version": "0.17.3",
+      "id": "Pendulum-v0"
+    },
+    "episodes": {
+      "final": 600,
+      "tuning": 350
+    },
+    "seeds": {
+      "checkpoint_validation": [
+        701,
+        702,
+        703,
+        704,
+        705
+      ],
+      "final_train": [
+        11,
+        22,
+        33
+      ],
+      "model_selection": [
+        801,
+        802,
+        803,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809,
+        810
+      ],
+      "tuning_selection": [
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510
+      ],
+      "tuning_train": [
+        11,
+        22,
+        33
+      ],
+      "unseen_final_evaluation": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030
+      ],
+      "video": 2026
+    },
+    "tuning_configs": {
+      "actions_11": {
+        "algorithm": "double_dqn",
+        "batch_size": 64,
+        "epsilon_decay_steps": 70000,
+        "epsilon_min": 0.05,
+        "epsilon_start": 1.0,
+        "gamma": 0.99,
+        "gradient_clip_norm": 10.0,
+        "hidden_units": [
+          128,
+          128
+        ],
+        "learning_rate": 0.0003,
+        "max_steps": 200,
+        "num_actions": 11,
+        "replay_capacity": 100000,
+        "reward_scale": 0.1,
+        "target_update_steps": 1000,
+        "train_every_steps": 4,
+        "warmup_steps": 2000
+      },
+      "actions_5": {
+        "algorithm": "double_dqn",
+        "batch_size": 64,
+        "epsilon_decay_steps": 70000,
+        "epsilon_min": 0.05,
+        "epsilon_start": 1.0,
+        "gamma": 0.99,
+        "gradient_clip_norm": 10.0,
+        "hidden_units": [
+          128,
+          128
+        ],
+        "learning_rate": 0.0003,
+        "max_steps": 200,
+        "num_actions": 5,
+        "replay_capacity": 100000,
+        "reward_scale": 0.1,
+        "target_update_steps": 1000,
+        "train_every_steps": 4,
+        "warmup_steps": 2000
+      },
+      "actions_9": {
+        "algorithm": "double_dqn",
+        "batch_size": 64,
+        "epsilon_decay_steps": 70000,
+        "epsilon_min": 0.05,
+        "epsilon_start": 1.0,
+        "gamma": 0.99,
+        "gradient_clip_norm": 10.0,
+        "hidden_units": [
+          128,
+          128
+        ],
+        "learning_rate": 0.0003,
+        "max_steps": 200,
+        "num_actions": 9,
+        "replay_capacity": 100000,
+        "reward_scale": 0.1,
+        "target_update_steps": 1000,
+        "train_every_steps": 4,
+        "warmup_steps": 2000
+      }
+    }
+  }
+}

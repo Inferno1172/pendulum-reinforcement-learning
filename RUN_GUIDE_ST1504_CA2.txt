@@ -1,0 +1,38 @@
+ST1504 CA2 PART B — RUN GUIDE
+
+RECOMMENDED: Anaconda/Miniconda with Python 3.8.
+
+1. Open Anaconda Prompt or a terminal.
+2. Run:
+
+   conda create -n st1504-ca2 python=3.8 -y
+   conda activate st1504-ca2
+   python -m pip install -r requirements_ST1504_CA2.txt
+   python -m ipykernel install --user --name st1504-ca2 --display-name "Python (ST1504 CA2)"
+   jupyter notebook
+
+3. Open PartB_Pendulum_DQN_submission.ipynb.
+4. Select Kernel > Change Kernel > Python (ST1504 CA2).
+5. Restart the kernel and run all cells for the final results.
+6. Inspect the result tables, figures, and annotated video.
+7. Save the notebook.
+8. In the terminal, from the notebook folder, export HTML with:
+
+   jupyter nbconvert --to html PartB_Pendulum_DQN_submission.ipynb
+
+9. Inspect the retained annotated demo video at:
+
+   best_dqn_default.mp4
+
+   The video should visibly swing up and report a low last-50-step mean absolute
+   angle. The four selected weights are retained in the weights folder. Tables,
+   figures, and intermediate training files are generated under outputs when the
+   notebook is run.
+
+10. Submit the notebook, HTML file, four selected best .h5 weights (one per
+    gravity), slides, and contribution
+    file as required by the brief. Check that every file still opens after ZIP.
+
+GOOGLE COLAB:
+Hosted Colab is not the safest option because this assignment requires gym 0.17.3.
+You can still use the Colab interface by connecting it to this local Jupyter runtime.
