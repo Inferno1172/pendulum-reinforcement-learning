@@ -3,9 +3,10 @@
 ## Objective
 
 Create `partB_DQN_cleaned.ipynb` from `partB_DQN.ipynb` while preserving the
-original notebook and nearly every existing experiment and meaningful output.
-The cleaned notebook must be shorter, less repetitive, scientifically cautious,
-and reproducible from a clean kernel.
+original notebook's visual identity, section hierarchy, writing tone, and nearly
+every existing experiment and meaningful output. The cleanup must be moderate:
+shorter and less repetitive without replacing the report with a new condensed
+style.
 
 ## Scope
 
@@ -13,8 +14,11 @@ The cleanup will:
 
 - retain Standard DQN viability, torque-grid, architecture, repeated-trial,
   four-gravity, held-out evaluation, diagnostic, video, and saved-weight work;
-- consolidate repeated markdown, methodology, metric definitions, and result
-  interpretations;
+- preserve the original `### **...**` and `#### **...**` heading hierarchy,
+  numbered sections, horizontal separators, equations, tables, and explanatory
+  rhythm;
+- merge or remove only clearly repeated markdown, methodology, metric
+  definitions, and conclusions;
 - correct cell dependency order so every name is defined before first use;
 - revise claims so Double DQN is described as narrowly selected by the declared
   ranking rule, not conclusively superior to Standard DQN;
@@ -25,27 +29,23 @@ The cleanup will:
 - state that supergravity outperforms random control but does not achieve
   satisfactory balancing;
 - preserve the original notebook unchanged and write the result to
-  `partB_DQN_cleaned.ipynb`.
+  `partB_DQN_cleaned.ipynb`;
+- target approximately 240-270 cells rather than the earlier 138-cell rewrite.
 
 Slides and the contribution statement are outside this cleanup.
 
-## Target Structure
+## Target Structure and Style
 
-1. Problem, objectives, and experimental plan
-2. DQN formulation and modifications
-3. Unified implementation and verification
-4. Experimental methodology
-5. Standard-DQN viability
-6. Systematic configuration study
-7. Four-gravity investigation
-8. Final held-out evaluation and demonstrations
-9. Discussion, limitations, and conclusion
-10. References
+Retain the original eleven numbered sections and their existing order. Major
+headings use `### **N. Title**`; subsections use `#### **N.N Title**`; major
+section transitions retain `---`. Introductions remain before code, and concise
+interpretations remain after important outputs.
 
 ## Content Consolidation Rules
 
 - Define each recurring concept once, then reference the relevant section.
-- Merge adjacent short markdown cells that serve one explanatory purpose.
+- Merge adjacent short markdown cells only when they repeat one explanatory
+  purpose; retain focused cells when they support the original report rhythm.
 - Preserve meaningful experimental outputs; remove only redundant narration and
   superseded lightweight displays.
 - Prefer interpretation of evidence over narration of visible code or tables.
@@ -113,7 +113,22 @@ claimed without evidence.
 
 - A new `partB_DQN_cleaned.ipynb` exists and the original remains intact.
 - Nearly every substantive experiment and output is preserved.
-- Repetitive markdown and duplicated methodology are materially reduced.
+- Repetitive markdown and duplicated methodology are moderately reduced without
+  stylistic drift.
 - All five identified scientific/reproducibility concerns are explicitly fixed.
 - The notebook remains coherent as a standalone Part B report aligned with the
   official rubric.
+
+## Final Workspace Contents
+
+After successful verification, retain only the following visible project items:
+
+- `demonstration_videos/`
+- `saved_models/`
+- `.gitignore`
+- `partB_DQN.ipynb`
+- `partB_DQN_cleaned.ipynb`
+
+Preserve the hidden `.git/` repository metadata. Remove the old HTML export,
+temporary documentation, transformation scripts, tests, and generated caches only
+after the final notebook has passed verification.
